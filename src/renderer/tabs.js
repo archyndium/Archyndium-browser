@@ -208,9 +208,9 @@ function createWebviewForTab(tabId, url) {
           if (!window.__archyndium_mouse_nav) {
             window.__archyndium_mouse_nav = true;
             // ▼ 修正：Windows では環境によって mouseup が届かないことがあるため、pointerup・auxclick でも受ける（重複は本体側で 1 回にまとめる）
+            // ▼ 修正：「進む」ボタンは離した時の合図が届かない環境があるため、押した時（mousedown・pointerdown）でも受ける
             const sideNav = (e) => { if (e.button === 3 || e.button === 4) { e.preventDefault(); e.stopPropagation(); console.log('ARCHYNDIUM_NAV:' + (e.button === 3 ? 'back' : 'forward')); } };
-            ['mouseup', 'pointerup', 'auxclick'].forEach(t => window.addEventListener(t, sideNav, true));
-            window.addEventListener('mousedown', (e) => { if (e.button === 3 || e.button === 4) e.preventDefault(); }, true);
+            ['mousedown', 'pointerdown', 'mouseup', 'pointerup', 'auxclick'].forEach(t => window.addEventListener(t, sideNav, true));
             // 分割表示で、クリックした側のページを操作対象にするための合図
             window.addEventListener('mousedown', () => console.log('ARCHYNDIUM_PANE_FOCUS'), true);
           }

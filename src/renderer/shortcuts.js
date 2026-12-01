@@ -51,7 +51,7 @@ function changeZoom(delta) {
 let lastHistoryNav = { dir: '', at: 0 };
 function navigateHistory(dir) {
     const now = Date.now();
-    if (lastHistoryNav.dir === dir && now - lastHistoryNav.at < 350) return;
+    if (lastHistoryNav.dir === dir && now - lastHistoryNav.at < 450) return;   // 1 回の押し下げで down・up など複数の合図が来るので 1 回にまとめる
     lastHistoryNav = { dir, at: now };
     const wv = activeWebview();
     if (!wv) return;
@@ -88,6 +88,10 @@ const SHORTCUT_ACTIONS = {
     'view-source': () => viewSource(),
     'screenshot': () => takeScreenshot('copy'),
     'panel-notes': () => openPanel('panel-notes'),
+    // ▼ 追加：Chrome・Edge などと同じキー
+    'close-window': () => document.getElementById('btn-close').click(),
+    'home': () => { const wv = activeWebview(); if (wv) wv.loadURL(getHomeUrl()); },
+    'clear-data': () => { openSettingsPanel(); setTimeout(() => document.getElementById('sitedata-options')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150); },
     'zoom-in': () => changeZoom(ZOOM_STEP),
     'zoom-out': () => changeZoom(-ZOOM_STEP),
     'zoom-reset': () => changeZoom(0),
@@ -105,9 +109,10 @@ window.electronAPI?.onShortcut((action) => {
 });
 
 // サイドバーなど webview の外でマウスのサイドボタンを押した時
-['mouseup', 'pointerup', 'auxclick'].forEach(t => document.addEventListener(t, (e) => {
+// ▼ 修正：「進む」ボタンは環境によって離した時の合図が届かないことがあるため、押した時（mousedown）でも受ける
+['mousedown', 'pointerdown', 'mouseup', 'pointerup', 'auxclick'].forEach(t => document.addEventListener(t, (e) => {
     if (e.button === 3 || e.button === 4) { e.preventDefault(); navigateHistory(e.button === 3 ? 'back' : 'forward'); }
-}));
+}, true));
 
 // Ctrl+クリック / 中クリックされたリンクを裏で新しいタブとして開く
 // シークレットタブ内のリンクはシークレットタブで開く

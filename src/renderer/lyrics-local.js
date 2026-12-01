@@ -124,7 +124,10 @@ async function openMyLyricsMenu() {
         { type: 'separator' },
         { id: 'export', label: '.lrc ファイルとして書き出す…', enabled: has || !!karaokeLines || !!currentLyricsText },
         { id: 'delete', label: 'この曲のマイ歌詞を削除（LRCLIB の歌詞に戻す）', enabled: has },
+        { type: 'separator' },
+        { id: 'help', label: '歌詞の使い方・マイ歌詞の作り方を見る' },   // ▼ 追加：使い方ガイド
     ]);
+    if (choice === 'help') { openNewTab('archyndium://newtab/guide.html#my-lyrics'); return; }
     if (choice === 'editor') openLyricsEditor();
     else if (choice === 'file') lrcFileInput.click();
     else if (choice === 'export') exportCurrentLyrics();

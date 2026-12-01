@@ -11,7 +11,7 @@ const windows = require('./windows');
 const isMac = process.platform === 'darwin';
 
 // キーを押しっぱなしにした時に連続実行させないアクション
-const NO_REPEAT = new Set(['new-tab', 'new-private-tab', 'new-window', 'command-palette', 'tab-search', 'screenshot', 'split', 'reader-mode', 'fullscreen', 'view-source', 'panel-notes', 'find', 'print', 'close-tab', 'restore-tab', 'bookmark', 'devtools', 'panel-history', 'panel-downloads', 'panel-bookmarks']);
+const NO_REPEAT = new Set(['close-window', 'clear-data', 'home', 'new-tab', 'new-private-tab', 'new-window', 'command-palette', 'tab-search', 'screenshot', 'split', 'reader-mode', 'fullscreen', 'view-source', 'panel-notes', 'find', 'print', 'close-tab', 'restore-tab', 'bookmark', 'devtools', 'panel-history', 'panel-downloads', 'panel-bookmarks']);
 
 function resolveShortcut(input) {
   if (input.type !== 'keyDown') return null;
@@ -32,6 +32,7 @@ function resolveShortcut(input) {
     if (key === 'ArrowLeft') return 'back';
     if (key === 'ArrowRight') return 'forward';
     if (key === 'd') return 'focus-url';
+    if (key === 'Home') return 'home';   // ▼ 追加：ホーム（新しいタブのページ）
     return null;
   }
 
@@ -53,6 +54,11 @@ function resolveShortcut(input) {
       case 'a': return 'tab-search';
       case 's': return 'screenshot';
       case 'e': return 'panel-notes';
+      // ▼ 追加：Chrome・Edge などと同じキー
+      case 'w': return 'close-window';
+      case 'b': return 'panel-bookmarks';
+      case 'j': return 'devtools';
+      case 'Delete': return 'clear-data';
       default: return null;
     }
   }
@@ -62,6 +68,7 @@ function resolveShortcut(input) {
     case 'w': return 'close-tab';
     case 'r': return 'reload';
     case 'l': return 'focus-url';
+    case 'e': return 'focus-url';   // ▼ 追加：Chrome と同じ（検索）
     case 'd': return 'bookmark';
     case 'f': return 'find';
     case 'g': return 'find-next';

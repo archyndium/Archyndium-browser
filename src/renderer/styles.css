@@ -1383,3 +1383,18 @@ body.layout-top .tb-hidden { display: none !important; }
 .ts-tab.loading .favicon, .tab-card.loading .favicon { animation: tab-loading 1s ease-in-out infinite; }
 @keyframes tab-loading { 50% { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { .page-progress::before { animation-duration: 2.4s; } .pl-spinner, #btn-reload.spin svg, .ts-tab.loading .favicon, .tab-card.loading .favicon { animation: none; } }
+
+/* ▼ 追加：設定の説明が切れている時の全文表示（renderer/settings-help.js） */
+.setting-tip { position: fixed; z-index: 500; max-width: 320px; padding: 9px 12px; border-radius: 10px; background: var(--bg-popover); color: var(--text-primary);
+  border: 1px solid var(--border-subtle); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); font-size: 12px; line-height: 1.55; pointer-events: none;
+  display: none; flex-direction: column; gap: 3px; }
+.setting-tip.show { display: flex; }
+.setting-tip b { font-weight: 600; }
+.setting-tip span { color: var(--text-muted); }
+/* ショートカットキーの一覧 */
+.shortcut-row { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 5px 12px 6px; font-size: 12px; color: var(--text-primary); border-bottom: 1px solid rgba(var(--ink), 0.05); }
+.sc-label { min-width: 0; }
+.sc-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.sc-keys kbd { font: 11px "Segoe UI", system-ui, sans-serif; padding: 1px 6px; border-radius: 5px; background: rgba(var(--ink), 0.08); border: 1px solid rgba(var(--ink), 0.12); color: var(--text-primary); white-space: nowrap; }
+.sc-keys i { font-style: normal; color: var(--text-muted); font-size: 10px; }
+.sc-keys em { font-style: normal; color: var(--text-muted); font-size: 10px; margin: 0 3px; }
