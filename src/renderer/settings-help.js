@@ -59,24 +59,41 @@ const SHORTCUT_HELP = [
         ['F12 / Ctrl + Shift + I / Ctrl + Shift + J', '開発者ツール'],
     ]],
 ];
+// ▼ 追加：マウスの戻る・進むボタンの確認（どの合図が届いたかを表示する。うまく動かない時の調査用）
+function onNavSignalLogged() {
+    const box = document.getElementById('nav-test-log');
+    if (!box) return;
+    const fmt = (d) => new Date(d).toLocaleTimeString('ja-JP', { hour12: false });
+    box.innerHTML = navSignalLog.length
+        ? navSignalLog.map(l => `<div><b>${l.dir === 'back' ? '← 戻る' : '進む →'}</b><span>${escapeHtml(l.source)}</span><time>${fmt(l.at)}</time></div>`).join('')
+        : '<div class="nav-test-empty">ここにマウスを乗せて、戻る・進むボタンを押してください</div>';
+}
 function renderShortcutList() {
     const box = document.getElementById('shortcut-list');
     if (!box || box.childElementCount) return;
-    box.innerHTML = SHORTCUT_HELP.map(([group, rows]) =>
+    box.innerHTML = `<div class="nav-test"><div class="setting-subhead">マウスの戻る・進むボタンの確認</div><div class="nav-test-log" id="nav-test-log"></div></div>` + SHORTCUT_HELP.map(([group, rows]) =>
         `<div class="setting-subhead">${group}</div>` +
         rows.map(([keys, label]) => `<div class="shortcut-row"><span class="sc-label">${label}</span><span class="sc-keys">${
             keys.split(' / ').map(k => k.split(' + ').map(x => `<kbd>${x.replace('\\\\', '\\')}</kbd>`).join('<i>+</i>')).join('<em>または</em>')
         }</span></div>`).join('')
     ).join('');
+    onNavSignalLogged();
 }
 
 // ---------- 使い方ガイド ----------
 function renderGuideOptions() {
     const box = document.getElementById('guide-options');
     if (!box) return;
-    box.innerHTML =
-        settingRow({ icon: '♪', label: '歌詞の出し方・使い方', sub: '歌詞を表示する・カラオケ表示・タイミング合わせ・別の歌詞を選ぶ', attrs: 'data-guide="lyrics"' }) +
-        settingRow({ icon: '✎', label: '自分の歌詞を書く（マイ歌詞）', sub: '歌詞が見つからない曲に、自分で歌詞とタイミングを付ける', attrs: 'data-guide="my-lyrics"' });
+    const G = [
+        ['♪', 'lyrics', '歌詞を表示する', '歌詞カード・カラオケ表示・タイミング合わせ・候補・アドレスバーの下の 1 行'],
+        ['✎', 'my-lyrics', '自分の歌詞を書く（マイ歌詞）', '歌詞エディタで、歌詞とタイミングを自分で付ける'],
+        ['文', 'translate', 'ページを翻訳する', '英語のページを、この PC の中だけで日本語に'],
+        ['▭', 'subtitles', '動画の字幕を翻訳する', '字幕に日本語の訳を並べる'],
+        ['▶', 'music', '音楽プレイヤーを使う', 'サイドパネルのプレイヤー・再生中の曲ボタン・ミニプレイヤー'],
+        ['▦', 'work-focus', 'Work / Focus を使う', 'よく使うサイトをフォルダに並べる・サイトを足す'],
+        ['✦', 'effects', 'タブの演出を変える', '雪・桜・雨・落ち葉のオン・オフや量'],
+    ];
+    box.innerHTML = G.map(([icon, id, label, sub]) => settingRow({ icon, label, sub, attrs: `data-guide="${id}"` })).join('');
 }
 document.getElementById('guide-options')?.addEventListener('click', (e) => {
     const g = e.target.closest('[data-guide]'); if (!g) return;

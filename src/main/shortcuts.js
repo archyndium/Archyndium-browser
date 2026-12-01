@@ -95,10 +95,28 @@ function resolveShortcut(input) {
 // マウスのサイドボタン（戻る/進む）。Windows・Linux ではウィンドウに app-command として届く。
 // （macOS などで届かない環境向けに、webview 内でもボタンを検知している：renderer/tabs.js）
 function attachWindow(win) {
+  const nav = (dir, source) => { if (dir && !win.isDestroyed()) win.webContents.send('nav-signal', { dir, source }); };
   win.on('app-command', (event, command) => {
-    if (command === 'browser-backward') win.webContents.send('shortcut', 'back');
-    if (command === 'browser-forward') win.webContents.send('shortcut', 'forward');
+    if (command === 'browser-backward') nav('back', 'app-command');
+    if (command === 'browser-forward') nav('forward', 'app-command');
   });
+  // ▼ 追加（Windows）：Chrome と同じく、ウィンドウに届くメッセージを直接見る。
+  //   ・WM_APPCOMMAND（0x0319）：マウスの戻る/進むボタンなどから Windows が送る「戻る・進む」の命令
+  //   ・WM_XBUTTONDOWN（0x020B）：マウスの 4・5 番目のボタン（XBUTTON1 = 戻る / XBUTTON2 = 進む）
+  //   以前は app-command とページ内のマウスの合図だけで、環境によって「進む」が届いていなかった
+  if (process.platform === 'win32' && typeof win.hookWindowMessage === 'function') {
+    const low32 = (buf) => { try { return buf.readUInt32LE(0); } catch (e) { return 0; } };
+    win.hookWindowMessage(0x0319, (wParam, lParam) => {
+      const cmd = ((low32(lParam) >>> 16) & 0xFFFF) & ~0xF000;
+      if (cmd === 1) nav('back', 'WM_APPCOMMAND');
+      if (cmd === 2) nav('forward', 'WM_APPCOMMAND');
+    });
+    win.hookWindowMessage(0x020B, (wParam) => {
+      const b = (low32(wParam) >>> 16) & 0xFFFF;
+      if (b === 1) nav('back', 'WM_XBUTTON');
+      if (b === 2) nav('forward', 'WM_XBUTTON');
+    });
+  }
 }
 
 function attach(contents) {

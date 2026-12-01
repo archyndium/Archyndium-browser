@@ -23,3 +23,10 @@ pre { margin: 8px 0; padding: 12px 14px; border-radius: 10px; background: var(--
 table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 14.5px; }
 td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--mut); font-weight: 600; white-space: nowrap; }
 footer { text-align: center; color: var(--mut); font-size: 13px; padding: 0 20px 40px; }
+
+/* 手順（番号・説明・拡大した画像） */
+ol.steps { list-style: none; counter-reset: st; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 22px; }
+ol.steps > li { counter-increment: st; position: relative; padding-left: 50px; margin: 0; }
+ol.steps > li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: #ff6a1a; color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 16px; }
+ol.steps > li > p { margin: 3px 0 10px; color: var(--ink); }
+ol.steps img { display: block; max-width: min(100%, 640px); height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(0,0,0,.12); }

@@ -4,90 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>使い方ガイド：歌詞</title>
+<title>使い方ガイド</title>
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <header>
-  <div class="eyebrow">ARCHYNDIUM Browser 使い方ガイド</div>
-  <h1>歌詞を表示する・自分の歌詞を書く</h1>
-  <p class="lead">YouTube などで音楽を流すと、ARCHYNDIUM はその曲の歌詞を探して表示します。曲に合わせて今の行が光るカラオケ表示や、歌詞が見つからない曲に自分で歌詞を付ける「マイ歌詞」も使えます。</p>
-  <nav aria-label="このページの内容">
-    <a href="#lyrics">歌詞の出し方</a><a href="#karaoke">カラオケ表示とタイミング</a><a href="#fix">違う歌詞が出た時</a><a href="#my-lyrics">自分の歌詞を書く</a><a href="#lrc">.lrc ファイル</a><a href="#settings">関係する設定</a>
-  </nav>
+  <div class="eyebrow">ARCHYNDIUM Browser</div>
+  <h1>使い方ガイド</h1>
+  <p class="lead">押す場所を拡大して、オレンジの枠で囲んでいます。上から順に進めてください。</p>
+  <nav aria-label="このページの内容"><a href="#lyrics">歌詞を表示する</a><a href="#my-lyrics">自分の歌詞を書く（マイ歌詞）</a><a href="#translate">ページを翻訳する</a><a href="#subtitles">動画の字幕を翻訳する</a><a href="#music">音楽プレイヤーを使う</a><a href="#work-focus">Work / Focus を使う</a><a href="#effects">タブの演出を変える</a><a href="#lrc">.lrc ファイル</a></nav>
 </header>
 <main>
-  <section id="lyrics">
-    <h2>歌詞の出し方</h2>
-    <p>音楽が流れているタブがあれば、どのタブを見ていても歌詞を出せます。</p>
-    <ol>
-      <li>YouTube などのサイトで曲を再生します（プレイヤーの<span class="ui">ローカル音楽を選択</span>から、PC の音楽ファイルも流せます）。</li>
-      <li>次のどれかで歌詞を開きます。
-        <ul>
-          <li>プレイヤーの<span class="ui">歌詞カード</span>ボタン（吹き出しの形）</li>
-          <li>ツールバーの<span class="ui">再生中の曲</span>ボタン（3 本の棒）にマウスを乗せ、吹き出しのボタン</li>
-          <li>アドレスバーの下に出ている<span class="ui">歌詞の 1 行</span>をクリック</li>
-        </ul>
-      </li>
-      <li>右側に<span class="ui">LYRICS</span>パネルが開き、歌詞が表示されます。上の<span class="ui">⠿</span>をドラッグすると移動、右下の角をドラッグすると大きさを変えられます。</li>
-    </ol>
-    <h3>ほかの場所での表示</h3>
-    <ul>
-      <li><b>アドレスバーの下の 1 行</b>：今歌っている行だけを表示します。曲が変わると自動で歌詞を取りに行きます。</li>
-      <li><b>新しいタブのページ</b>：再生中の曲名と今の歌詞が大きく出ます。</li>
-      <li><b>ミニプレイヤー</b>：プレイヤーの<span class="ui">ミニプレイヤーを分離</span>で、ほかのアプリの上に小さな窓で曲と歌詞を出せます。</li>
-    </ul>
-    <p class="tip"><b>歌詞はどこから？</b> 曲名とアーティスト名で、歌詞のデータベース「LRCLIB」を検索しています。パネルの下に出典が表示されます。</p>
-  </section>
-
-  <section id="karaoke">
-    <h2>カラオケ表示とタイミング</h2>
-    <p>タイミング付きの歌詞（同期歌詞）が見つかった曲では、再生位置に合わせて今の行が光り、自動でスクロールします。</p>
-    <ul>
-      <li><span class="ui">カラオケ</span>ボタンで、カラオケ表示のオン・オフを切り替えます。</li>
-      <li>歌詞が音より早い・遅い時は、<span class="ui">タイミング</span>の<span class="ui">−0.5s</span>（遅らせる）・<span class="ui">+0.5s</span>（早める）で合わせます。真ん中の数字をクリックすると 0 に戻ります。</li>
-      <li>タイミング付きの歌詞が無い曲は、普通の歌詞として表示されます。自分でタイミングを付けたい時は<a href="#my-lyrics">マイ歌詞</a>を使います。</li>
-    </ul>
-  </section>
-
-  <section id="fix">
-    <h2>違う歌詞が出た・見つからない時</h2>
-    <table>
-      <tr><th>ボタン</th><td>使い方</td></tr>
-      <tr><th>候補</th><td>見つかったほかの歌詞から選びます。選んだ歌詞は覚えておき、次にその曲を流した時も使います。</td></tr>
-      <tr><th>編集</th><td>曲名とアーティスト名を自分で入力して検索し直します（動画のタイトルに余計な文字が多い時に便利です）。</td></tr>
-      <tr><th>再検索</th><td>今の曲の歌詞をもう一度探します。</td></tr>
-      <tr><th>マイ歌詞</th><td>どうしても見つからない曲は、<a href="#my-lyrics">自分で歌詞を書けます</a>。</td></tr>
-    </table>
-  </section>
-
-  <section id="my-lyrics">
-    <h2>自分の歌詞を書く（マイ歌詞）</h2>
-    <p>歌詞が見つからない曲や、表示を自分好みに直したい曲に、自分で歌詞とタイミングを付けられます。作った歌詞は「この曲用」として保存され、次から自動で使われます。</p>
-    <h3>1. 歌詞エディタを開く</h3>
-    <ol>
-      <li>歌詞を付けたい曲を再生します。</li>
-      <li>LYRICS パネルの<span class="ui">マイ歌詞</span>を押し、<span class="ui">歌詞を作る（歌詞エディタ）…</span>を選びます（すでにある時は<span class="ui">この曲のマイ歌詞を編集…</span>）。</li>
-    </ol>
-    <h3>2. 歌詞を入れる</h3>
-    <ol>
-      <li>曲名・アーティストを確かめ、歌詞を 1 行ずつ入力するか貼り付けます。今表示されている歌詞があれば、最初から入っています。</li>
-      <li>タイミングが要らなければ<span class="ui">このまま保存</span>で完成です。</li>
-      <li>カラオケ表示にしたい時は<span class="ui">タイミングを付ける →</span>へ進みます。</li>
-    </ol>
-    <h3>3. タイミングを付ける</h3>
-    <ol>
-      <li>曲を再生し、<b>各行を歌い始めた瞬間</b>に <kbd>Space</kbd>（または<span class="ui">● 記録</span>）を押します。押すたびに次の行へ進みます。</li>
-      <li>押し間違えたら <kbd>Backspace</kbd> で 1 行戻ります。行をクリックすると、その行から記録し直せます。</li>
-      <li>細かいずれは、各行の <span class="ui">‹</span> <span class="ui">›</span> で 0.1 秒ずつ直せます。<span class="ui">−5s</span>・<span class="ui">+5s</span> で曲を戻したり進めたりできます。</li>
-      <li>最後に<span class="ui">保存して表示</span>を押すと、カラオケ表示で再生されます。</li>
-    </ol>
-    <p class="tip"><b>こつ</b> 1 回目は大まかに付けて、2 回目に <span class="ui">‹ ›</span> で整えると早く仕上がります。間奏は空の行を 1 行入れておくと、表示に「間」ができます。</p>
-    <h3>元の歌詞に戻す</h3>
-    <p><span class="ui">マイ歌詞</span> → <span class="ui">この曲のマイ歌詞を削除（LRCLIB の歌詞に戻す）</span>で、自動で見つけた歌詞に戻ります。</p>
-  </section>
-
-  <section id="lrc">
+<section id="lyrics"><h2>歌詞を表示する</h2><p>YouTube などで曲を流している時に、その曲の歌詞を表示します。</p><ol class="steps"><li><p>サイドパネルのプレイヤーにある、吹き出しの形の<b>「歌詞カード」ボタン</b>を押します。</p><img src="guide-img/lyrics-1-player-btn.webp" alt="サイドパネルのプレイヤーにある、吹き出しの形の「歌詞カード」ボタンを押します。" loading="lazy"></li><li><p>または、ツールバーの<b>再生中の曲ボタン</b>（3 本の棒）にマウスを乗せ、出てきた枠の<b>吹き出しのボタン</b>を押します。</p><img src="guide-img/lyrics-2-np-btn.webp" alt="または、ツールバーの再生中の曲ボタン（3 本の棒）にマウスを乗せ、出てきた枠の吹き出しのボタンを押します。" loading="lazy"></li><li><p>右側に<b>LYRICS パネル</b>が開きます。今歌っている行が光り、曲に合わせて進みます。上の ⠿ をドラッグすると移動、右下の角で大きさを変えられます。</p><img src="guide-img/lyrics-3-panel.webp" alt="右側にLYRICS パネルが開きます。今歌っている行が光り、曲に合わせて進みます。上の ⠿ をドラッグすると移動、右下の角で大きさを変えられます。" loading="lazy"></li><li><p><b>「カラオケ」</b>で光る表示のオン・オフ。歌詞が音とずれている時は、<b>−0.5s / +0.5s</b> で合わせます（真ん中の数字を押すと 0 に戻ります）。</p><img src="guide-img/lyrics-4-karaoke.webp" alt="「カラオケ」で光る表示のオン・オフ。歌詞が音とずれている時は、−0.5s / +0.5s で合わせます（真ん中の数字を押すと 0 に戻ります）。" loading="lazy"></li><li><p>違う曲の歌詞が出た時は<b>「候補」</b>を押して、正しいものを選びます。選んだ歌詞は覚えておき、次から自動で使います。</p><img src="guide-img/lyrics-5-candidates.webp" alt="違う曲の歌詞が出た時は「候補」を押して、正しいものを選びます。選んだ歌詞は覚えておき、次から自動で使います。" loading="lazy"></li><li><p>見つからない時は<b>「編集」</b>を押し、曲名とアーティスト名を入れて検索し直します。</p><img src="guide-img/lyrics-6-edit.webp" alt="見つからない時は「編集」を押し、曲名とアーティスト名を入れて検索し直します。" loading="lazy"></li><li><p>パネルを閉じていても、アドレスバーの下に<b>今の 1 行</b>が出ます。押すと LYRICS パネルが開きます。</p><img src="guide-img/lyrics-7-line.webp" alt="パネルを閉じていても、アドレスバーの下に今の 1 行が出ます。押すと LYRICS パネルが開きます。" loading="lazy"></li></ol></section>
+<section id="my-lyrics"><h2>自分の歌詞を書く（マイ歌詞）</h2><p>歌詞が見つからない曲に、自分で歌詞とタイミングを付けます。作った歌詞はこの PC の中だけに保存され、次からその曲で自動で使われます。</p><ol class="steps"><li><p>歌詞を付けたい曲を流して LYRICS パネルを開き、<b>「マイ歌詞」</b>を押します。出てきたメニューで<b>「歌詞を作る（歌詞エディタ）…」</b>を選びます。</p><img src="guide-img/mylyrics-1-btn.webp" alt="歌詞を付けたい曲を流して LYRICS パネルを開き、「マイ歌詞」を押します。出てきたメニューで「歌詞を作る（歌詞エディタ）…」を選びます。" loading="lazy"></li><li><p>歌詞エディタが開きます。歌詞を 1 行ずつ入力するか貼り付けて、<b>「タイミングを付ける →」</b>を押します（タイミングが要らなければ「このまま保存」で完成）。</p><img src="guide-img/mylyrics-2-text.webp" alt="歌詞エディタが開きます。歌詞を 1 行ずつ入力するか貼り付けて、「タイミングを付ける →」を押します（タイミングが要らなければ「このまま保存」で完成）。" loading="lazy"></li><li><p>曲を再生し、<b>各行を歌い始めた瞬間に Space キー</b>（または「● 記録」）を押します。押すたびに次の行へ進みます。間違えたら Backspace で 1 行戻ります。</p><img src="guide-img/mylyrics-3-stamp.webp" alt="曲を再生し、各行を歌い始めた瞬間に Space キー（または「● 記録」）を押します。押すたびに次の行へ進みます。間違えたら Backspace で 1 行戻ります。" loading="lazy"></li><li><p>細かいずれは、各行の <b>‹ ›</b> で 0.1 秒ずつ直せます。行を押すと、その行から記録し直せます。</p><img src="guide-img/mylyrics-4-nudge.webp" alt="細かいずれは、各行の ‹ › で 0.1 秒ずつ直せます。行を押すと、その行から記録し直せます。" loading="lazy"></li><li><p>最後に<b>「保存して表示」</b>を押すと、カラオケ表示で流れます。「.lrc を書き出す」でファイルに保存もできます。</p><img src="guide-img/mylyrics-5-save.webp" alt="最後に「保存して表示」を押すと、カラオケ表示で流れます。「.lrc を書き出す」でファイルに保存もできます。" loading="lazy"></li></ol></section>
+<section id="translate"><h2>ページを翻訳する</h2><p>英語のページを、この PC の中だけで日本語に翻訳します（文章を外部に送らない・無料・回数制限なし）。</p><ol class="steps"><li><p>外国語のページを開くと、アドレスバーの右に<b>翻訳ボタン</b>が出ます。押します。</p><img src="guide-img/tr-1-btn.webp" alt="外国語のページを開くと、アドレスバーの右に翻訳ボタンが出ます。押します。" loading="lazy"></li><li><p><b>「端末内」</b>が選ばれていることを確かめて、<b>「翻訳」</b>を押します（初めての時だけ、翻訳モデルのダウンロードがあります）。</p><img src="guide-img/tr-2-popover.webp" alt="「端末内」が選ばれていることを確かめて、「翻訳」を押します（初めての時だけ、翻訳モデルのダウンロードがあります）。" loading="lazy"></li><li><p>ページが日本語になります。リンクはそのまま使えます。元に戻す時は、翻訳ボタン →「原文に戻す」。</p><img src="guide-img/tr-3-result.webp" alt="ページが日本語になります。リンクはそのまま使えます。元に戻す時は、翻訳ボタン →「原文に戻す」。" loading="lazy"></li></ol></section>
+<section id="subtitles"><h2>動画の字幕を翻訳する</h2><p>英語の動画の字幕に、日本語の訳を並べて表示します。</p><ol class="steps"><li><p>動画のページで翻訳ボタンを押し、<b>「動画の字幕も翻訳する」</b>をオンにします。</p><img src="guide-img/subs-1-toggle.webp" alt="動画のページで翻訳ボタンを押し、「動画の字幕も翻訳する」をオンにします。" loading="lazy"></li><li><p>字幕の上に日本語の訳が出ます。設定 → 翻訳 で「訳だけを出す」にも変えられます。</p><img src="guide-img/subs-2-result.webp" alt="字幕の上に日本語の訳が出ます。設定 → 翻訳 で「訳だけを出す」にも変えられます。" loading="lazy"></li></ol></section>
+<section id="music"><h2>音楽プレイヤーを使う</h2><p>音楽を流しているタブを自動で見つけて、どのタブを見ていても操作できます。</p><ol class="steps"><li><p>左上の<b>パネルボタン</b>を押して、サイドパネルを開きます。</p><img src="guide-img/music-1-panel-btn.webp" alt="左上のパネルボタンを押して、サイドパネルを開きます。" loading="lazy"></li><li><p>サイドパネルの下に<b>プレイヤー</b>があります。再生・一時停止・前後の曲・音量を操作できます。</p><img src="guide-img/music-2-player.webp" alt="サイドパネルの下にプレイヤーがあります。再生・一時停止・前後の曲・音量を操作できます。" loading="lazy"></li><li><p>ツールバーの<b>再生中の曲ボタン</b>にマウスを乗せると、曲名と再生・歌詞・ミニプレイヤーのボタンが出ます。押すと、音楽を流しているタブへ移ります。</p><img src="guide-img/music-3-np.webp" alt="ツールバーの再生中の曲ボタンにマウスを乗せると、曲名と再生・歌詞・ミニプレイヤーのボタンが出ます。押すと、音楽を流しているタブへ移ります。" loading="lazy"></li><li><p>プレイヤーの<b>「ミニプレイヤーを分離」</b>を押すと、ほかのアプリの上にも小さなプレイヤーを出せます。</p><img src="guide-img/music-4-popout.webp" alt="プレイヤーの「ミニプレイヤーを分離」を押すと、ほかのアプリの上にも小さなプレイヤーを出せます。" loading="lazy"></li></ol></section>
+<section id="work-focus"><h2>Work / Focus を使う</h2><p>よく使うサイトを、アプリのようにフォルダごとに並べておけます。</p><ol class="steps"><li><p>サイドパネルの一番上が <b>Work / Focus</b> です。最初から Google・Microsoft・Social のフォルダが入っています。</p><img src="guide-img/ws-1-grid.webp" alt="サイドパネルの一番上が Work / Focus です。最初から Google・Microsoft・Social のフォルダが入っています。" loading="lazy"></li><li><p>フォルダを押すと中のサイトが並びます。押すとそのサイトが開きます。</p><img src="guide-img/ws-2-folder.webp" alt="フォルダを押すと中のサイトが並びます。押すとそのサイトが開きます。" loading="lazy"></li><li><p>自分のサイトを足す時は、<b>タブを Work / Focus にドラッグ</b>するか、タブを右クリック →<b>「Work / Focus に登録」</b>。フォルダの上にタブを落とすと、そのフォルダに入ります。</p><img src="guide-img/ws-3-tab.webp" alt="自分のサイトを足す時は、タブを Work / Focus にドラッグするか、タブを右クリック →「Work / Focus に登録」。フォルダの上にタブを落とすと、そのフォルダに入ります。" loading="lazy"></li></ol></section>
+<section id="effects"><h2>タブの演出を変える</h2><p>タブバーに雪・桜・雨・落ち葉が積もる演出の、オン・オフや量を変えます。</p><ol class="steps"><li><p>ツールバーの右の<b>歯車（設定）</b>を押します。</p><img src="guide-img/fx-1-settings-btn.webp" alt="ツールバーの右の歯車（設定）を押します。" loading="lazy"></li><li><p><b>「演出（アニメーション）」</b>の<b>「季節の演出」</b>をオンにすると、その下で季節（自動・冬・春・夏・秋）、降る量、積もるまでの時間、粒の大きさなどを変えられます。演出をすべて止めたい時は、一番上の「演出を使う」をオフにします。</p><img src="guide-img/fx-2-options.webp" alt="「演出（アニメーション）」の「季節の演出」をオンにすると、その下で季節（自動・冬・春・夏・秋）、降る量、積もるまでの時間、粒の大きさなどを変えられます。演出をすべて止めたい時は、一番上の「演出を使う」をオフにします。" loading="lazy"></li><li><p>タブの上に積もり、タブを動かすとふわりと落ちます。季節を「自動」にしておくと、今の季節に合わせて変わります。</p><img src="guide-img/fx-3-result.webp" alt="タブの上に積もり、タブを動かすとふわりと落ちます。季節を「自動」にしておくと、今の季節に合わせて変わります。" loading="lazy"></li></ol></section>
+<section id="lrc">
     <h2>.lrc ファイルを読み込む・書き出す</h2>
     <p>タイミング付き歌詞の一般的な形式「.lrc」に対応しています。ほかのアプリで作った歌詞を使ったり、作った歌詞を保存・共有したりできます。</p>
     <ul>
@@ -101,16 +36,6 @@
 [00:16.85]2 行目の歌詞
 [00:21.10]
 [00:24.40]間奏のあとの歌詞</pre>
-  </section>
-
-  <section id="settings">
-    <h2>関係する設定</h2>
-    <p>設定（ツールバーの歯車）で変えられます。</p>
-    <table>
-      <tr><th>アドレスバーの下に歌詞を 1 行表示</th><td>今の行だけをアドレスバーの下に出します。</td></tr>
-      <tr><th>曲が変わったら歌詞を自動で表示</th><td>歌詞ボタンを押さなくても、曲が変わるたびに歌詞を取りに行きます。オフにすると、歌詞ボタンを押した時だけ探します。</td></tr>
-      <tr><th>カラオケ表示</th><td>同期歌詞のある曲で、今の行を光らせます。</td></tr>
-    </table>
   </section>
 </main>
 <footer>ARCHYNDIUM Browser</footer>

@@ -3,7 +3,7 @@
 Partner Center の入力欄にそのまま貼り付けて使う文章です。日本語（ja-JP）と英語（en-US）の両方を登録します
 （`package.json` の `build.appx.languages` に 2 つの言語を入れているため、両方の掲載情報が必要です）。
 
-スクリーンショットは `docs/store/screenshots/ja/`（日本語）と `docs/store/screenshots/en/`（英語）の 5 枚ずつ（3840×2160）、Store 用のロゴは `build/store-listing-300.png` を使います。
+スクリーンショットは `docs/store/screenshots/ja/`（日本語）と `docs/store/screenshots/en/`（英語）の 5 枚ずつ（3840×2160。番号の順にアップロード）、Store 用のロゴは `build/store-listing-300.png` を使います。
 
 ---
 

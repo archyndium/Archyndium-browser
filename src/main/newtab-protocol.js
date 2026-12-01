@@ -11,7 +11,7 @@ const fs = require('fs');
 
 const SCHEME = 'archyndium';
 const ROOT = path.join(__dirname, '..', 'newtab');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 
 // app の準備ができる前に呼ぶ必要がある（main.js が読み込んだ時点で実行される）
 protocol.registerSchemesAsPrivileged([{ scheme: SCHEME, privileges: { standard: true, secure: true } }]);

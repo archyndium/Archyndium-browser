@@ -49,7 +49,11 @@ function changeZoom(delta) {
 // 戻る/進む。マウスのサイドボタンは環境によって app-command と webview 内の両方から届くので、
 // 短時間に 2 回来たら 1 回として扱う
 let lastHistoryNav = { dir: '', at: 0 };
-function navigateHistory(dir) {
+// ▼ 追加：どこから合図が来たかを記録する（設定の「マウスの戻る・進むボタンの確認」に表示）
+const navSignalLog = [];
+function navigateHistory(dir, source = 'key') {
+    navSignalLog.unshift({ dir, source, at: Date.now() }); navSignalLog.length = Math.min(navSignalLog.length, 8);
+    if (typeof onNavSignalLogged === 'function') onNavSignalLogged();
     const now = Date.now();
     if (lastHistoryNav.dir === dir && now - lastHistoryNav.at < 450) return;   // 1 回の押し下げで down・up など複数の合図が来るので 1 回にまとめる
     lastHistoryNav = { dir, at: now };
@@ -111,8 +115,10 @@ window.electronAPI?.onShortcut((action) => {
 // サイドバーなど webview の外でマウスのサイドボタンを押した時
 // ▼ 修正：「進む」ボタンは環境によって離した時の合図が届かないことがあるため、押した時（mousedown）でも受ける
 ['mousedown', 'pointerdown', 'mouseup', 'pointerup', 'auxclick'].forEach(t => document.addEventListener(t, (e) => {
-    if (e.button === 3 || e.button === 4) { e.preventDefault(); navigateHistory(e.button === 3 ? 'back' : 'forward'); }
+    if (e.button === 3 || e.button === 4) { e.preventDefault(); navigateHistory(e.button === 3 ? 'back' : 'forward', 'app:' + t); }
 }, true));
+// ウィンドウに届いた「戻る・進む」の命令（main/shortcuts.js）
+window.electronAPI?.onNavSignal?.(({ dir, source }) => navigateHistory(dir, source));
 
 // Ctrl+クリック / 中クリックされたリンクを裏で新しいタブとして開く
 // シークレットタブ内のリンクはシークレットタブで開く

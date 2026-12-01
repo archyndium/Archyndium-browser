@@ -143,5 +143,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
   // ▼ 追加：キーボードショートカット / Ctrl+クリックで新規タブ
   onShortcut: (callback) => ipcRenderer.on('shortcut', (e, action) => callback(action)),
+  onNavSignal: (callback) => ipcRenderer.on('nav-signal', (e, data) => callback(data)),
   onOpenInNewTab: (callback) => ipcRenderer.on('open-in-new-tab', (e, data) => callback(data))
 });

@@ -1398,3 +1398,9 @@ body.layout-top .tb-hidden { display: none !important; }
 .sc-keys kbd { font: 11px "Segoe UI", system-ui, sans-serif; padding: 1px 6px; border-radius: 5px; background: rgba(var(--ink), 0.08); border: 1px solid rgba(var(--ink), 0.12); color: var(--text-primary); white-space: nowrap; }
 .sc-keys i { font-style: normal; color: var(--text-muted); font-size: 10px; }
 .sc-keys em { font-style: normal; color: var(--text-muted); font-size: 10px; margin: 0 3px; }
+
+/* マウスの戻る・進むボタンの確認 */
+.nav-test-log { margin: 0 12px 8px; padding: 8px 10px; border-radius: 10px; border: 1px dashed rgba(var(--ink), 0.18); font-size: 11.5px; min-height: 40px; display: flex; flex-direction: column; gap: 2px; }
+.nav-test-log div { display: flex; gap: 8px; align-items: baseline; } .nav-test-log b { font-weight: 600; min-width: 4.5em; }
+.nav-test-log span { color: var(--text-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nav-test-log time { color: var(--text-muted); font-size: 10.5px; }
+.nav-test-empty { color: var(--text-muted); }

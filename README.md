@@ -15,14 +15,52 @@
 
 <p align="center">
   <a href="https://github.com/archyndium/archyndium-browser/releases/latest">ダウンロード</a> ·
-  <a href="#主な機能">機能</a> ·
+  <a href="#ほかのブラウザにない機能">機能</a> ·
   <a href="#ソースから動かす">開発</a> ·
   <a href="LICENSE">GPLv3</a>
 </p>
 
-![ARCHYNDIUM Browser のスクリーンショット](docs/screenshot.png)
+![ARCHYNDIUM Browser](docs/images/hero.png)
 
-## 主な機能
+## ほかのブラウザにない機能
+
+ARCHYNDIUM Browser は「音楽を流しながら気持ちよくネットを見る」ためのブラウザです。
+Chrome や Edge と同じ Chromium の仕組みで動き、その上に音楽・歌詞・翻訳まわりの機能を足しています。
+それぞれの使い方は、押す場所を拡大した **[使い方ガイド](docs/guides/README.md)** で手順ごとに説明しています。
+
+| 機能 | できること | 使い方 |
+|---|---|---|
+| 歌詞 | 曲に合わせて歌詞が流れるカラオケ表示。アドレスバーの下に今の 1 行 | [歌詞を表示する](docs/guides/lyrics.md) |
+| マイ歌詞 | 歌詞が無い曲に、自分で歌詞とタイミングを付ける | [自分の歌詞を書く](docs/guides/my-lyrics.md) |
+| 翻訳 | 英語のページをこの PC の中だけで日本語に（無料・回数制限なし） | [ページを翻訳する](docs/guides/translate.md) |
+| 字幕の翻訳 | 動画の字幕に、日本語の訳を並べて表示 | [動画の字幕を翻訳する](docs/guides/subtitles.md) |
+| 音楽プレイヤー | 音楽を流しているタブを、どのタブからでも操作。ミニプレイヤー | [音楽プレイヤーを使う](docs/guides/music.md) |
+| Work / Focus | よく使うサイトを、アプリのようにフォルダごとに並べる | [Work / Focus を使う](docs/guides/work-focus.md) |
+| タブの演出 | タブバーに雪・桜・雨・落ち葉が積もり、タブを動かすと落ちる | [タブの演出を変える](docs/guides/effects.md) |
+
+### 音楽と一緒に、ブラウジング
+
+![新しいタブとミニプレイヤー](docs/images/features/1-music.png)
+
+### 歌詞が、曲に合わせて流れる
+
+![歌詞のカラオケ表示](docs/images/features/2-lyrics.png)
+
+### 2 つのページを、ひとつの画面で
+
+![分割表示](docs/images/features/3-split.png)
+
+### タブに、季節が積もる
+
+![タブの演出](docs/images/features/tab-motion.gif)
+
+![秋の落ち葉](docs/images/features/4-season.png)
+
+### 広告は、ちょうどいい強さで
+
+![広告ブロック](docs/images/features/5-shield.png)
+
+## 機能の一覧
 
 **ブラウジング**
 - サイドバーのタブ一覧・グループ・ピン留め、Work / Focus（よく使うサイトをアプリのように並べるフォルダ）
@@ -113,7 +151,7 @@ ARCHYNDIUM Browser は利用状況の収集（テレメトリ・解析）を行�
 
 歌詞の著作権は各権利者に帰属します。本アプリは歌詞を同梱・配布しません。
 
-**歌詞エディタの使い方**：歌詞パネルの「マイ歌詞」→「歌詞を作る」→ 歌詞を貼り付けて「タイミングを付ける」→
+**歌詞エディタの使い方**（詳しくは [自分の歌詞を書く](docs/guides/my-lyrics.md)）：歌詞パネルの「マイ歌詞」→「歌詞を作る」→ 歌詞を貼り付けて「タイミングを付ける」→
 曲を再生しながら、各行の歌い出しで Space キー（Backspace で 1 行戻る）→「保存して表示」。
 
 ## ソースから動かす
@@ -140,7 +178,7 @@ src/
   mini-player.html   ミニプレイヤー
 build/               アイコン（元データ icon.svg と、npm run icons で作る各サイズ）・Microsoft Store 用の画像
 scripts/             構文チェック・ライセンス一覧の作成
-docs/                リリース手順・スクリーンショット
+docs/                リリース手順・紹介用の画像（images/）・使い方ガイド（guides/）・Store 用の素材（store/）
 ```
 
 リリースの手順は [docs/RELEASING.md](docs/RELEASING.md) にまとめています。
