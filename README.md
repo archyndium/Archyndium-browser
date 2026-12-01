@@ -178,10 +178,9 @@ src/
   mini-player.html   ミニプレイヤー
 build/               アイコン（元データ icon.svg と、npm run icons で作る各サイズ）・Microsoft Store 用の画像
 scripts/             構文チェック・ライセンス一覧の作成
-docs/                リリース手順・紹介用の画像（images/）・使い方ガイド（guides/）・Store 用の素材（store/）
+docs/                紹介用の画像（images/）・使い方ガイド（guides/）
 ```
 
-リリースの手順は [docs/RELEASING.md](docs/RELEASING.md) にまとめています。
 
 ## 支援
 

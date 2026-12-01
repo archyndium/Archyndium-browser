@@ -1,9 +1,7 @@
 # ==========================================
 # Microsoft Store 用パッケージ（MSIX / AppX）のビルド
 # ==========================================
-# 手動で実行するワークフロー（Actions タブ →「Store package」→「Run workflow」）。
-# できたファイル（.appx）を Partner Center にアップロードすると、Microsoft が署名して Store で配布する。
-# 事前に package.json の build.appx の identityName と publisher を Partner Center の値に書き換えておくこと。
+# 手動で実行するワークフロー。Microsoft Store 用のパッケージ（.appx）を作る
 name: Store package
 
 on:
@@ -29,7 +27,7 @@ jobs:
         shell: bash
         run: |
           if grep -q "REPLACE_WITH_PARTNER_CENTER" package.json; then
-            echo "::error::package.json の build.appx（identityName / publisher）を Partner Center の値に書き換えてください（docs/RELEASING.md 参照）"
+            echo "::error::package.json の build.appx（identityName / publisher）を Partner Center の値に書き換えてください"
             exit 1
           fi
 

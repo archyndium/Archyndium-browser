@@ -1,14 +1,8 @@
 # ==========================================
 # 自動ビルド・リリース（GitHub Actions）
 # ==========================================
-# ・main への push / プルリクエスト … 構文チェック → Windows のインストーラーを作って「Artifacts」に置く（動作確認用）
-# ・v から始まるタグ（例: v0.1.0）を push …
-#     1. インストーラー（.exe）を作る
-#     2. コード署名する（SignPath の承認後、リポジトリの変数 SIGNPATH_ENABLED を true にした時だけ）
-#     3. 自動アップデート用の latest.yml を、署名後のファイルから作る
-#     4. GitHub Releases に「下書き」を作って .exe・latest.yml・SHA256SUMS.txt を置く
-#   → Releases の画面で内容を確認して「Publish release」を押すと公開され、
-#     インストール済みのアプリが自動アップデートで受け取る
+# ・main への push / プルリクエスト：構文チェックと Windows のインストーラーの作成（Artifacts）
+# ・v から始まるタグ：インストーラー・latest.yml・SHA256SUMS.txt を作り、Releases に下書きを置く
 #
 # SignPath の設定（承認後に GitHub の Settings → Secrets and variables → Actions で登録する）
 #   Secrets   : SIGNPATH_API_TOKEN（SignPath の CI 用ユーザーの API トークン）
