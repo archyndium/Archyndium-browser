@@ -3,7 +3,7 @@
 Partner Center の入力欄にそのまま貼り付けて使う文章です。日本語（ja-JP）と英語（en-US）の両方を登録します
 （`package.json` の `build.appx.languages` に 2 つの言語を入れているため、両方の掲載情報が必要です）。
 
-スクリーンショットは `docs/store/screenshots/`（1920×1080）、Store 用のロゴは `build/store-listing-300.png` を使います。
+スクリーンショットは `docs/store/screenshots/ja/`（日本語）と `docs/store/screenshots/en/`（英語）の 5 枚ずつ（3840×2160）、Store 用のロゴは `build/store-listing-300.png` を使います。
 
 ---
 
@@ -237,5 +237,5 @@ Source code: https://github.com/archyndium/Archyndium-browser
 3. Partner Center →「アプリとゲーム」→ ARCHYNDIUM Browser →「更新」（または「新しい申請を作成」）。
 4. 「パッケージ」で古いパッケージを削除し、新しい `.appx` をアップロード。
 5. 「ストア登録情報」→ 日本語・英語それぞれで、このファイルの「説明」「新機能」「製品の機能」を貼り替え、
-   スクリーンショットを `docs/store/screenshots/` の新しいものに差し替える。
+   スクリーンショットを `docs/store/screenshots/ja/`・`en/` の新しいものに差し替える（日本語の登録情報には ja、英語には en）。
 6. 価格・年齢区分などは変えなくてよい。「ストアに提出」を押して審査を待つ（数時間〜数日）。

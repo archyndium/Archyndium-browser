@@ -38,8 +38,10 @@ function applyLayout() {
     // ウィンドウの ー □ × は、上タブの時はタブバーの右端へ
     const wc = document.querySelector('.window-controls');
     if (wc) (top ? tabstripEl : document.querySelector('.canvas-header')).appendChild(wc);
-    if (top) { commandCenter.classList.remove('collapsed'); document.body.classList.remove('panel-open'); renderTabstrip(); }
-    else document.body.classList.remove('panel-open');
+    // ▼ 修正：パネルを閉じるのは「タブの位置を切り替えた時」だけ。以前は設定を変えるたびに（タブバーの色づけの
+    //   スライダーなど）ここを通ってパネルが閉じていた
+    if (top) { commandCenter.classList.remove('collapsed'); if (changed) document.body.classList.remove('panel-open'); renderTabstrip(); }
+    else if (changed) document.body.classList.remove('panel-open');
     updateLyricLine();
     if (typeof updateToolbarOverflow === 'function' && overflowBtn) updateToolbarOverflow();
     if (changed) { FX.refreshAll(); FX.emit('layout'); }
@@ -456,7 +458,12 @@ function renderLayoutSettings() {
 }
 document.getElementById('panel-settings').addEventListener('click', (e) => {
     const tabs = e.target.closest('[data-layout-tabs]');
-    if (tabs) { setLayoutSetting('tabs', tabs.dataset.layoutTabs); renderLayoutSettings(); if (typeof renderFxSettings === 'function') renderFxSettings(); return; }
+    if (tabs) {
+        setLayoutSetting('tabs', tabs.dataset.layoutTabs); renderLayoutSettings(); if (typeof renderFxSettings === 'function') renderFxSettings();
+        // ▼ 修正：設定画面から切り替えた時は、切り替えた後も設定画面を開いたままにする（以前は閉じていた）
+        if (isTopLayout() && !document.body.classList.contains('panel-open')) openSidePanel('panel-settings');
+        return;
+    }
     if (e.target.closest('[data-layout-lyric]')) { setLayoutSetting('lyricLine', !layoutSettings().lyricLine); renderLayoutSettings(); }
     if (e.target.closest('[data-layout-autolyrics]')) {
         setLayoutSetting('autoLyrics', !layoutSettings().autoLyrics); renderLayoutSettings();
